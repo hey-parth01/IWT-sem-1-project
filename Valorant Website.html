@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valorant Hub</title>     
+    
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: black;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background-color: black;
+    padding: 20px 6%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: red;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: red;
+}
+
+.hero {
+    min-height: 600px;
+    background-image: linear-gradient(
+        rgba(0, 0, 0, 0.65),
+        rgba(0, 0, 0, 0.75)
+    ), url("Hero1.png");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 80px 10%;
+}
+
+.hero h1 {
+    font-size: 65px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: red;
+}
+
+.hero p {
+    font-size: 18px;
+    max-width: 600px;
+    line-height: 1.7;
+    color: lightgray;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 14px 28px;
+    background-color: red;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: white;
+    color: red;
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 2px solid white;
+}
+
+.btn-secondary:hover {
+    background-color: white;
+    color: black;
+}
+
+.about {
+    padding: 100px 10%;
+    background-color: #171717;
+    text-align: center;
+}
+
+.section-heading p {
+    color: red;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    font-size: 42px;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 span {
+    color: red;
+}
+
+.about-text {
+    color: lightgray;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 750px;
+    margin: 0 auto 50px;
+}
+
+.about-cards {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.about-card {
+    background-color: black;
+    border: 1px solid dimgray;
+    padding: 35px 25px;
+    width: 280px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.about-card:hover {
+    border-color: red;
+    transform: translateY(-10px);
+}
+
+.about-card h3 {
+    color: red;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.about-card p {
+    color: lightgray;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+
+.agents {
+    padding: 100px 10%;
+    background-color: black;
+    text-align: center;
+}
+
+.agents-text {
+    color: lightgray;
+    font-size: 17px;
+    margin-bottom: 45px;
+    line-height: 1.7;
+}
+
+.agent-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.agent-card {
+    background-color: #171717;
+    border: 1px solid dimgray;
+    border-radius: 8px;
+    padding: 40px 30px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.agent-card:hover {
+    border-color: red;
+    transform: translateY(-8px);
+}
+
+.agent-card h3 {
+    color: red;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.agent-card p {
+    color: lightgray;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.agent-card h4 {
+    color: white;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+    .agent-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+.maps {
+    padding: 100px 10%;
+    background-color: #171717;
+    text-align: center;
+}
+
+.map-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-top: 45px;
+}
+
+.map-card {
+    background-color: black;
+    border: 1px solid dimgray;
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.map-card:hover {
+    border-color: red;
+    transform: translateY(-6px);
+}
+
+.map-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.map-info {
+    padding: 25px;
+}
+
+.map-info h3 {
+    color: red;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.map-info h4 {
+    color: white;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.map-info p {
+    color: lightgray;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.map-details {
+    color: red;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+    .map-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .map-info h3 {
+        font-size: 27px;
+    }
+}
+
+
+.tips {
+    padding: 100px 10%;
+    background-color: black;
+    text-align: center;
+}
+
+.tips-container {
+    margin-top: 50px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    text-align: left;
+}
+
+.tip {
+    display: flex;
+    gap: 20px;
+    background-color: #171717;
+    padding: 25px;
+    border-left: 3px solid red;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.tip:hover {
+    transform: translateY(-5px);
+    background-color: #292929;
+}
+
+.tip-number {
+    color: red;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.tip h3 {
+    color: white;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.tip p {
+    color: lightgray;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+    .tips-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.weapons {
+    padding: 100px 10%;
+    background-color: black;
+    text-align: center;
+}
+
+.weapon-int {
+    color: lightgray;
+    font-size: 16px;
+    line-height: 1.7;
+    margin: 20px auto 45px;
+    max-width: 650px;
+}
+
+.weapon-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.weapon-card {
+    background-color: black;
+    border: 1px solid dimgray;
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.weapon-card:hover {
+    border-color: red;
+    transform: translateY(-6px);
+}
+
+.weapon-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.weapon-info {
+    padding: 25px;
+}
+
+.weapon-info h3 {
+    color: red;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.weapon-info h4 {
+    color: white;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.weapon-info p {
+    color: lightgray;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.weapon-info span {
+    color: red;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.eco-box {
+    margin-top: 55px;
+    padding: 35px;
+    background-color: black;
+    border: 1px solid dimgray;
+    border-radius: 8px;
+}
+
+.eco-box h3 {
+    color: red;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.eco-box > p {
+    color: lightgray;
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+.eco-items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.eco-items h4 {
+    color: white;
+    margin-bottom: 12px;
+}
+
+.eco-items p {
+    color: lightgray;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+    .weapon-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .eco-items {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.checklist {
+    padding: 100px 10%;
+    background-color: black;
+    text-align: center;
+}
+
+.checklist-intro {
+    color: lightgray;
+    font-size: 16px;
+    line-height: 1.7;
+    margin: 20px auto 45px;
+    max-width: 650px;
+}
+
+.checklist-items {
+    max-width: 850px;
+    margin: auto;
+    text-align: left;
+}
+
+.check-item {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+    background-color: #171717;
+    padding: 25px;
+    margin-bottom: 18px;
+    border-left: 3px solid red;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.check-item:hover {
+    transform: translateX(8px);
+    background-color: #292929;
+}
+
+.check-item span {
+    color: red;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.check-item h3 {
+    color: white;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.check-item p {
+    color: lightgray;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.final-message {
+    color: white;
+    font-size: 32px;
+    margin-top: 65px;
+}
+
+.final-text {
+    color: red;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-top: 15px;
+}
+
+.footer {
+    background-color: #171717;
+    padding: 45px 10%;
+    text-align: center;
+    border-top: 1px solid dimgray;
+}
+
+.footer h2 {
+    color: white;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.footer h2 span {
+    color: red;
+}
+
+.footer p {
+    color: lightgray;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.footer .copyright {
+    margin-top: 25px;
+    color: gray;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .check-item {
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .check-item h3 {
+        font-size: 15px;
+    }
+
+    .final-message {
+        font-size: 24px;
+    }
+}
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <div class="logo">VALORANT HUB</div>
+
+        <ul>
+            <li><a href="#home">HOME</a></li>
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="#agents">AGENTS</a></li>
+            <li><a href="#maps">MAPS</a></li>
+            <li><a href="#tips">TIPS</a></li>
+            <li><a href="#weapons">WEAPONS</a></li>
+            <li><a href="#checklist">GET STARTED</a></li>
+        </ul>
+    </nav>
+</header>
+
+
+<section class="hero" id="home">
+
+    <h1>ENTER THE ARENA.<br>
+        <span>MASTER THE GAME.</span>
+    </h1>
+
+    <p>
+        New to VALORANT? Don't worry!
+        Learn the basics, discover your favourite agents,
+        understand the maps and take your first step
+        towards becoming a better player.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#about" class="btn">EXPLORE GUIDES</a>
+
+        <a href="#agents" class="btn btn-secondary">
+            DISCOVER AGENTS
+        </a>
+    </div>
+
+</section>
+<section class="about" id="about">
+
+    <div class="section-heading">
+        <p>GET TO KNOW THE GAME</p>
+        <h2>WHAT IS <span>VALORANT?</span></h2>
+    </div>
+
+    <p class="about-text">
+        VALORANT is a free-to-play 5v5 tactical shooter
+        developed by Riot Games. Players choose unique
+        agents, use special abilities and work together
+        to defeat the enemy team. Strategy, teamwork
+        and accurate shooting are the keys to victory.
+    </p>
+
+    <div class="about-cards">
+
+        <div class="about-card">
+            <h3>5v5 BATTLES</h3>
+            <p>
+                Two teams compete against each other.
+                Attackers plant the Spike while
+                Defenders try to stop them.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h3>UNIQUE AGENTS</h3>
+            <p>
+                Every agent has special abilities.
+                Choose a character that matches
+                your preferred playstyle.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h3>TACTICAL GAMEPLAY</h3>
+            <p>
+                Use strategy, communication and
+                teamwork to outsmart your opponents
+                and win rounds.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="agents" id="agents">
+
+    <div class="section-heading">
+        <p>CHOOSE YOUR PLAYSTYLE</p>
+        <h2>MEET THE <span>AGENTS</span></h2>
+    </div>
+
+    <p class="agents-text">
+        Every agent has a unique role and special abilities.
+        Find the playstyle that suits you best!
+    </p>
+
+    <div class="agent-cards">
+
+        <div class="agent-card">
+            <h3>DUELIST</h3>
+            <p>Take the lead, attack enemies and create space for your team.</p>
+            <h4>EXAMPLES</h4>
+            <p>Phoenix, Jett, Reyna, Raze</p>
+        </div>
+
+        <div class="agent-card">
+            <h3>CONTROLLER</h3>
+            <p>Block enemy vision and control important areas of the map.</p>
+            <h4>EXAMPLES</h4>
+            <p>Brimstone, Omen, Viper, Clove</p>
+        </div>
+
+        <div class="agent-card">
+            <h3>INITIATOR</h3>
+            <p>Gather information and help your team enter dangerous areas.</p>
+            <h4>EXAMPLES</h4>
+            <p>Sova, Breach, Skye, KAY/O</p>
+        </div>
+
+        <div class="agent-card">
+            <h3>SENTINEL</h3>
+            <p>Protect locations, watch flanks and support your teammates.</p>
+            <h4>EXAMPLES</h4>
+            <p>Sage, Killjoy, Cypher, Chamber</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="maps" id="maps">
+
+    <div class="section-heading">
+        <p>KNOW YOUR BATTLEGROUND</p>
+        <h2>EXPLORE THE <span>MAPS</span></h2>
+    </div>
+
+    <div class="map-cards">
+
+        <div class="map-card">
+            <img src="ascent.jpg" alt="Ascent Map">
+
+            <div class="map-info">
+                <h3>ASCENT</h3>
+                <h4>CONTROL THE MIDDLE. CONTROL THE ROUND.</h4>
+                <p>Set in Italy, Ascent features two bomb sites connected by a large central area. Controlling Mid can create multiple attacking opportunities and help defenders gather information.</p>
+                <div class="map-details">2 SITES | CENTRAL MID | ITALY</div>
+            </div>
+        </div>
+
+        <div class="map-card">
+            <img src="haven.jpg" alt="Haven Map">
+
+            <div class="map-info">
+                <h3>HAVEN</h3>
+                <h4>THREE SITES. ENDLESS POSSIBILITIES.</h4>
+                <p>Located in Bhutan, Haven is famous for its three bomb sites. Attackers have more options, while defenders must carefully manage their rotations.</p>
+                <div class="map-details">3 SITES | ROTATIONS | BHUTAN</div>
+            </div>
+        </div>
+
+        <div class="map-card">
+            <img src="bind.jpg" alt="Bind Map">
+
+            <div class="map-info">
+                <h3>BIND</h3>
+                <h4>TAKE THE TELEPORTER. CHANGE THE GAME.</h4>
+                <p>Set in Morocco, Bind has no traditional Mid area. Its teleporters allow players to move quickly between different parts of the map.</p>
+                <div class="map-details">2 SITES | TELEPORTERS | MOROCCO</div>
+            </div>
+        </div>
+
+        <div class="map-card">
+            <img src="lotus.jpg" alt="Lotus Map">
+
+            <div class="map-info">
+                <h3>LOTUS</h3>
+                <h4>THREE SITES. ONE ANCIENT MYSTERY.</h4>
+                <p>Located in India, Lotus features three bomb sites, rotating doors and destructible entrances. Learning its pathways can give your team an advantage.</p>
+                <div class="map-details">3 SITES | ROTATING DOORS | INDIA</div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="tips" id="tips">
+
+    <div class="section-heading">
+        <p>PLAY SMARTER. AIM BETTER.</p>
+        <h2>LEVEL UP YOUR <span>GAME</span></h2>
+    </div>
+
+    <div class="tips-container">
+
+        <div class="tip">
+            <div class="tip-num">01</div>
+            <div>
+                <h3>KEEP YOUR CROSSHAIR AT HEAD LEVEL</h3>
+                <p>Keep your crosshair around the height where an opponent's head is likely to appear. This helps you react more quickly.</p>
+            </div>
+        </div>
+
+        <div class="tip">
+            <div class="tip-num">02</div>
+            <div>
+                <h3>STOP BEFORE YOU SHOOT</h3>
+                <p>Moving while shooting makes your bullets less accurate. Learn to stop before firing for better control.</p>
+            </div>
+        </div>
+
+        <div class="tip">
+            <div class="tip-num">03</div>
+            <div>
+                <h3>USE YOUR ABILITIES</h3>
+                <p>Your abilities are important tools. Use them to gather information, block vision and support your teammates.</p>
+            </div>
+        </div>
+
+        <div class="tip">
+            <div class="tip-num">04</div>
+            <div>
+                <h3>COMMUNICATE WITH YOUR TEAM</h3>
+                <p>Share enemy locations, important information and your plans. Good communication can make a big difference.</p>
+            </div>
+        </div>
+
+        <div class="tip">
+            <div class="tip-num">05</div>
+            <div>
+                <h3>LEARN THE MAPS</h3>
+                <p>Understand common locations, pathways and callouts. Knowing the map helps you make smarter decisions.</p>
+            </div>
+        </div>
+
+        <div class="tip">
+            <div class="tip-num">06</div>
+            <div>
+                <h3>MANAGE YOUR ECONOMY</h3>
+                <p>Don't spend all your credits every round. Coordinate purchases with your team and plan your next round.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="weapons" id="weapons">
+
+    <div class="section-heading">
+        <p>CHOOSE YOUR WEAPON</p>
+        <h2>ARSENAL OF <span>VALORANT</span></h2>
+    </div>
+
+    <p class="weapon-int">
+        Every weapon has its own strengths.
+        Learn the basics and choose the right weapon for every round.
+    </p>
+
+    <div class="weapon-cards">
+
+        <div class="weapon-card">
+            <img src="kuro.png" alt="Vandal">
+            <div class="weapon-info">
+                <h3>VANDAL</h3>
+                <h4>THE ONE-TAP MACHINE</h4>
+                <p>A powerful rifle that deals consistent damage at any range. A popular choice for players who prefer precise shots.</p>
+                <span>RIFLE</span>
+            </div>
+        </div>
+
+        <div class="weapon-card">
+            <img src="kuro2.jpg" alt="Phantom">
+            <div class="weapon-info">
+                <h3>PHANTOM</h3>
+                <h4>CONTROL AND PRECISION</h4>
+                <p>A versatile rifle with a silencer, high fire rate and a comfortable spray pattern for close and medium-range fights.</p>
+                <span>RIFLE</span>
+            </div>
+        </div>
+
+        <div class="weapon-card">
+            <img src="kuro3.jpg" alt="Ghost">
+            <div class="weapon-info">
+                <h3>GHOST</h3>
+                <h4>SMALL BUT DEADLY</h4>
+                <p>A lightweight pistol with a silencer. A useful choice for pistol rounds and budget-friendly purchases.</p>
+                <span>SIDEARM</span>
+            </div>
+        </div>
+
+        <div class="weapon-card">
+            <img src="kuro4.jpg" alt="Operator">
+            <div class="weapon-info">
+                <h3>OPERATOR</h3>
+                <h4>ONE SHOT. BIG IMPACT.</h4>
+                <p>A powerful sniper rifle designed for long-range fights. It rewards patience, positioning and accuracy.</p>
+                <span>SNIPER</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="eco-box">
+        <h3>UNDERSTAND THE ECONOMY</h3>
+        <p>Managing your credits is just as important as choosing your weapon.</p>
+
+        <div class="eco-items">
+            <div>
+                <h4>FULL BUY</h4>
+                <p>Purchase your preferred weapons, shields and abilities.</p>
+            </div>
+
+            <div>
+                <h4>ECO ROUND</h4>
+                <p>Save credits so your team can afford better equipment later.</p>
+            </div>
+
+            <div>
+                <h4>FORCE BUY</h4>
+                <p>Spend most of your available credits even when you cannot afford a full buy.</p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<section class="checklist" id="checklist">
+    <div class="section-heading">
+        <p>YOUR FIRST STEP STARTS HERE</p>
+        <h2>READY TO <span>PLAY?</span></h2>
+    </div>
+
+    <p class="checklist-intro">
+        New to VALORANT? Follow this simple checklist
+        and start building your skills one step at a time.
+    </p>
+
+    <div class="checklist-items">
+        <div class="check-item">
+            <span>01</span>
+            <div>
+                <h3>UNDERSTAND THE OBJECTIVE</h3>
+                <p>Learn how attackers and defenders play and understand how the Spike works.</p>
+            </div>
+        </div>
+
+        <div class="check-item">
+            <span>02</span>
+            <div>
+                <h3>CHOOSE YOUR MAIN AGENT</h3>
+                <p>Start with one or two agents and learn their abilities properly.</p>
+            </div>
+        </div>
+
+        <div class="check-item">
+            <span>03</span>
+            <div>
+                <h3>PRACTICE YOUR AIM</h3>
+                <p>Spend some time in the practice range and work on your crosshair placement.</p>
+            </div>
+        </div>
+
+        <div class="check-item">
+            <span>04</span>
+            <div>
+                <h3>LEARN THE MAPS</h3>
+                <p>Understand important locations, pathways and common callouts.</p>
+            </div>
+        </div>
+
+        <div class="check-item">
+            <span>05</span>
+            <div>
+                <h3>PLAY WITH YOUR TEAM</h3>
+                <p>Communicate, share information and coordinate your strategies.</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="final-message">YOUR JOURNEY STARTS NOW.</h2>
+    <p class="final-text">LEARN. PRACTICE. IMPROVE. REPEAT.</p>
+</section>
+
+<footer class="footer">
+    <h2>VALORANT <span>HUB</span></h2>
+    <p>A beginner's guide to mastering the game.</p>
+    <p class="copyright">
+        Fan-made educational website. VALORANT and related assets
+        belong to Riot Games.
+    </p>
+</footer>
+
+    
+</body>
+</html>
